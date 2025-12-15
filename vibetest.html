@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>바이브 코딩 - 현대적 웹 개발의 시작</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        /* ====================================
+           CSS Styles
+           ==================================== */
+
+        :root {
+            --primary-color: #007BFF; /* 주요 색상: 바이브 블루 */
+            --secondary-color: #6C757D; /* 보조 색상 */
+            --background-color: #FFFFFF; /* 배경색 */
+            --text-color: #343A40; /* 기본 텍스트 색상 */
+            --light-bg-color: #F8F9FA; /* 섹션 배경색 */
+            --header-height: 60px;
+            --font-poppins: 'Poppins', sans-serif;
+            --font-pretendard: 'Pretendard', sans-serif;
+        }
+
+        /* 기본 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* 부드러운 스크롤 */
+        }
+
+        body {
+            font-family: var(--font-pretendard);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            overflow-x: hidden; /* 가로 스크롤 방지 */
+        }
+
+        /* 컨테이너 */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* ====================================
+           Header & Navigation
+           ==================================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95); /* 반투명 배경 */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: background-color 0.3s;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            font-family: var(--font-poppins);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 모바일 메뉴 숨기기 */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        /* ====================================
+           Hero Section
+           ==================================== */
+
+        #hero {
+            padding-top: var(--header-height); /* 헤더 아래에서 시작 */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0056b3 100%);
+            color: var(--background-color);
+        }
+
+        .hero-content {
+            padding: 40px 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-poppins);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--background-color);
+            color: var(--primary-color);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: background-color 0.3s, color 0.3s, transform 0.3s;
+            border: 2px solid var(--background-color);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--background-color);
+            transform: translateY(-3px);
+        }
+
+        /* ====================================
+           Sections (General)
+           ==================================== */
+
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        section:nth-child(even) { /* 짝수 섹션은 배경색 지정 */
+            background-color: var(--light-bg-color);
+        }
+
+        .section-title {
+            font-family: var(--font-poppins);
+            font-size: 2.5rem;
+            color: var(--text-color);
+            margin-bottom: 60px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* ====================================
+           Features Section
+           ==================================== */
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+
+        .feature-item {
+            background-color: var(--background-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-item h3 {
+            font-family: var(--font-poppins);
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .feature-item p {
+            color: var(--secondary-color);
+        }
+        
+        /* ====================================
+           Technology Section
+           ==================================== */
+        
+        .tech-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .tech-item {
+            background-color: var(--background-color);
+            border: 1px solid #E9ECEF;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-family: var(--font-poppins);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .tech-item.html { color: #E34F26; }
+        .tech-item.css { color: #1572B6; }
+        .tech-item.js { color: #F7DF1E; background-color: #343A40; } /* JS는 배경색 반전 */
+        .tech-item.responsive { color: var(--primary-color); }
+        
+        /* ====================================
+           Contact Section
+           ==================================== */
+
+        #contact p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+            background-color: var(--background-color);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CED4DA;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: var(--font-pretendard);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: #0056b3;
+        }
+        
+        /* ====================================
+           Footer
+           ==================================== */
+
+        footer {
+            background-color: var(--text-color);
+            color: var(--light-bg-color);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: var(--background-color);
+        }
+
+        /* ====================================
+           Responsive Design (미디어 쿼리)
+           ==================================== */
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* 데스크톱 메뉴 숨김 */
+                flex-direction: column;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background-color: rgba(255, 255, 255, 0.98);
+                padding: 10px 0;
+                box-shadow: 0 4px 4px rgba(0, 0, 0, 0.05);
+            }
+            
+            .nav-links.active {
+                display: flex; /* 활성화 시 모바일 메뉴 표시 */
+            }
+
+            nav a {
+                margin: 10px 0;
+                padding: 10px 20px;
+                text-align: center;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .menu-toggle {
+                display: block; /* 모바일 메뉴 토글 버튼 표시 */
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr; /* 모바일에서는 1열 */
+            }
+            
+            .tech-list {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container nav-content">
+            <a href="#hero" class="logo">Vibe Coding</a>
+            <nav class="nav-links">
+                <a href="#features">특징</a>
+                <a href="#technology">기술 스택</a>
+                <a href="#contact">문의하기</a>
+            </nav>
+            <button class="menu-toggle" aria-label="메뉴 토글">☰</button>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container hero-content">
+            <h1 class="fade-in">코드에 생동감을, 바이브 코딩</h1>
+            <p class="fade-in delay-1">
+                HTML, CSS, JavaScript 기반의 **현대적이고 반응형** 웹사이트를 위한 최고의 솔루션입니다.
+                사용자 경험을 최적화하고 브랜드를 빛나게 합니다.
+            </p>
+            <a href="#contact" class="cta-button fade-in delay-2">무료 상담 신청하기</a>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">✨ 바이브 코딩의 주요 특징</h2>
+            <div class="features-grid">
+                <div class="feature-item animate-on-scroll">
+                    <h3>반응형 디자인</h3>
+                    <p>어떤 기기(데스크톱, 태블릿, 모바일)에서도 완벽하게 작동하는 유연하고 사용자 친화적인 레이아웃을 제공합니다. 모바일 사용자에게 최적화되어 있습니다.</p>
+                </div>
+                <div class="feature-item animate-on-scroll delay-1">
+                    <h3>현대적 UI/UX</h3>
+                    <p>최신 웹 트렌드를 반영한 깔끔하고 미니멀한 디자인으로, 방문자의 참여를 유도하고 긍정적인 브랜드 인상을 남깁니다.</p>
+                </div>
+                <div class="feature-item animate-on-scroll delay-2">
+                    <h3>최적화된 성능</h3>
+                    <p>불필요한 리소스를 최소화하고 코드 효율성을 높여 빠른 로딩 속도를 보장합니다. 뛰어난 성능은 곧 사용자 만족으로 이어집니다.</p>
+                </div>
+                <div class="feature-item animate-on-scroll delay-3">
+                    <h3>부드러운 상호작용</h3>
+                    <p>CSS 트랜지션과 JavaScript를 활용한 부드러운 스크롤, 애니메이션 효과로 동적이고 매력적인 웹 경험을 선사합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="technology">
+        <div class="container">
+            <h2 class="section-title">🛠️ 핵심 기술 스택</h2>
+            <p style="margin-bottom: 20px;">바이브 코딩은 가장 견고하고 범용적인 웹 표준 기술을 사용하여 신뢰성을 높입니다.</p>
+            <div class="tech-list animate-on-scroll">
+                <div class="tech-item html">HTML5</div>
+                <div class="tech-item css">CSS3</div>
+                <div class="tech-item js">JavaScript (ES6+)</div>
+                <div class="tech-item responsive">반응형 (Media Queries)</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">📞 프로젝트 문의 및 상담</h2>
+            <p>프로젝트 규모와 요구사항에 대해 알려주시면, 맞춤형 솔루션을 제안해 드립니다.</p>
+            <div class="contact-form animate-on-scroll">
+                <form id="contact-form-data">
+                    <div class="form-group">
+                        <label for="name">이름</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">이메일</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">문의 내용</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">문의하기</button>
+                    <p id="form-message" style="margin-top: 15px; text-align: center; display: none; color: var(--primary-color);"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Copyright &copy; 2025 Vibe Coding. All Rights Reserved.</p>
+            <p class="footer-nav">
+                <a href="#features">특징</a> |
+                <a href="#technology">기술 스택</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        /* ====================================
+           JavaScript Interactivity
+           ==================================== */
+           
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('main-header');
+            const navLinks = document.querySelector('.nav-links');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const contactForm = document.getElementById('contact-form-data');
+            const formMessage = document.getElementById('form-message');
+
+            // 1. Mobile Menu Toggle
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                if (navLinks.classList.contains('active')) {
+                    menuToggle.textContent = '✕'; // 닫기 아이콘
+                } else {
+                    menuToggle.textContent = '☰'; // 메뉴 아이콘
+                }
+            });
+            
+            // 네비게이션 링크 클릭 시 메뉴 닫기 (모바일)
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        navLinks.classList.remove('active');
+                        menuToggle.textContent = '☰';
+                    }
+                });
+            });
+
+
+            // 2. Smooth Scroll (Fallback/Enhanced for Anchor Links)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    // 기본 HTML scroll-behavior: smooth가 잘 작동하지만,
+                    // 모바일 메뉴 닫기 등의 추가 작업을 위해 클릭 이벤트를 유지합니다.
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        const headerOffset = header.offsetHeight;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 3. Contact Form Submission Handling
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // 실제 폼 제출 방지
+
+                // 간단한 피드백 메시지 표시
+                formMessage.textContent = '문의가 접수되었습니다. 곧 연락드리겠습니다! (실제 서버 통신은 구현되지 않았습니다.)';
+                formMessage.style.display = 'block';
+
+                // 폼 내용 초기화
+                contactForm.reset();
+
+                // 3초 후 메시지 숨김
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 3000);
+            });
+
+
+            // 4. Scroll Animation (Intersection Observer API 사용)
+            const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
+            
+            const observerOptions = {
+                root: null, // 뷰포트를 기준으로
+                rootMargin: '0px',
+                threshold: 0.1 // 요소의 10%가 보일 때
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 0; // 초기 상태 설정
+                        entry.target.style.transform = 'translateY(20px)';
+                        
+                        // 애니메이션 적용
+                        setTimeout(() => {
+                            entry.target.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                            entry.target.style.opacity = 1;
+                            entry.target.style.transform = 'translateY(0)';
+                            observer.unobserve(entry.target); // 한 번 실행 후 관찰 중지
+                        }, entry.target.classList.contains('delay-1') ? 200 : entry.target.classList.contains('delay-2') ? 400 : entry.target.classList.contains('delay-3') ? 600 : 0);
+                    }
+                });
+            }, observerOptions);
+
+            elementsToAnimate.forEach(element => {
+                observer.observe(element);
+                // 초기 상태를 숨김
+                element.style.opacity = 0;
+            });
+            
+            // Hero 섹션의 초기 애니메이션 (페이지 로드 시 바로 적용)
+            document.querySelectorAll('.hero-content .fade-in').forEach((el, index) => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+                
+                let delay = 0;
+                if (el.classList.contains('delay-1')) delay = 300;
+                if (el.classList.contains('delay-2')) delay = 600;
+
+                setTimeout(() => {
+                    el.style.opacity = 1;
+                    el.style.transform = 'translateY(0)';
+                }, 200 + delay); // 약간의 초기 지연
+            });
+            
+        });
+    </script>
+</body>
+</html>
